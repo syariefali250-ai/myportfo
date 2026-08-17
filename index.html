@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1728" />
+    <meta name="description" content="Portfolio horizontal slide" />
+    <title>Portfolio — Syaifulloh</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #05050a;
+        color: #fff;
+        -webkit-font-smoothing: antialiased;
+        touch-action: pan-x;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      button {
+        border: 0;
+      }
+      .portfolio {
+        position: relative;
+        width: 100vw;
+        height: 100svh;
+        min-height: 540px;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(120deg, #05050a, #111323);
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        z-index: -5;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 78% 12%,
+            rgba(139, 92, 246, 0.34),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 18% 78%,
+            rgba(0, 229, 255, 0.24),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 55% 45%,
+            rgba(255, 0, 153, 0.12),
+            transparent 28%
+          ),
+          linear-gradient(
+            145deg,
+            #030309 0%,
+            #080b18 42%,
+            #111022 72%,
+            #05050a 100%
+          );
+        animation: auroraDrift 18s ease-in-out infinite alternate;
+      }
+      @keyframes auroraDrift {
+        0% {
+          background-position: 0% 50%;
+          filter: saturate(0.9) brightness(0.92);
+        }
+        50% {
+          background-position: 55% 45%;
+          filter: saturate(1.05) brightness(1);
+        }
+        100% {
+          background-position: 100% 50%;
+          filter: saturate(1.12) brightness(1.05);
+        }
+      }
+      .cloud {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse,
+          rgba(255, 255, 255, 0.18),
+          rgba(255, 255, 255, 0.03),
+          transparent 70%
+        );
+        filter: blur(8px);
+        animation: cloud 10s ease-in-out infinite alternate;
+      }
+      .cloud-1 {
+        width: 40vw;
+        height: 25vw;
+        left: -8%;
+        top: 5%;
+      }
+      .cloud-2 {
+        width: 35vw;
+        height: 24vw;
+        left: 20%;
+        top: 12%;
+        animation-delay: -2s;
+      }
+      .cloud-3 {
+        width: 40vw;
+        height: 28vw;
+        right: -5%;
+        top: 8%;
+        animation-delay: -4s;
+      }
+      .cloud-4 {
+        width: 38vw;
+        height: 26vw;
+        left: 5%;
+        top: 40%;
+        animation-delay: -5s;
+      }
+      .cloud-5 {
+        width: 40vw;
+        height: 28vw;
+        left: 35%;
+        top: 35%;
+        animation-delay: -1s;
+      }
+      .cloud-6 {
+        width: 38vw;
+        height: 25vw;
+        right: -5%;
+        top: 35%;
+        animation-delay: -3s;
+      }
+      @keyframes cloud {
+        from {
+          transform: translate(-12px, 5px) scale(0.97);
+        }
+        to {
+          transform: translate(15px, -15px) scale(1.04);
+        }
+      }
+      @keyframes glowDrift {
+        from {
+          transform: translate3d(-20px, 10px, 0) scale(0.95);
+          opacity: 0.22;
+        }
+        to {
+          transform: translate3d(25px, -18px, 0) scale(1.08);
+          opacity: 0.36;
+        }
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.3;
+        animation: glowDrift 16s ease-in-out infinite alternate;
+      }
+      .glow-1 {
+        width: 38vw;
+        height: 38vw;
+        background: #7c3aed;
+        right: -10%;
+        top: -5%;
+        opacity: 0.34;
+      }
+      .glow-2 {
+        width: 38vw;
+        height: 38vw;
+        animation-delay: -7s;
+        background: #00d9ff;
+        left: -15%;
+        bottom: -5%;
+        opacity: 0.28;
+      }
+      .glass-panel {
+        position: absolute;
+        top: 0;
+        right: 15%;
+        width: 18%;
+        height: 100%;
+        transform: skewX(5deg);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.09),
+          rgba(255, 255, 255, 0.025)
+        );
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 80px rgba(124, 58, 237, 0.08);
+        backdrop-filter: blur(18px);
+      }
+      .diamond {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.18),
+          rgba(124, 58, 237, 0.22),
+          rgba(0, 217, 255, 0.12)
+        );
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow:
+          10px 10px 35px rgba(0, 0, 0, 0.45),
+          inset 8px 8px 20px rgba(255, 255, 255, 0.12),
+          0 0 30px rgba(124, 58, 237, 0.12);
+        animation: diamond 7s ease-in-out infinite alternate;
+      }
+      .diamond-a {
+        right: 17%;
+        top: 46%;
+      }
+      .diamond-b {
+        right: 5%;
+        top: 57%;
+        width: 45px;
+        height: 45px;
+        animation-delay: -2s;
+      }
+      .diamond-c {
+        left: 39%;
+        bottom: 33%;
+        width: 55px;
+        height: 55px;
+        animation-delay: -4s;
+      }
+      @keyframes diamond {
+        from {
+          transform: translateY(8px) rotate(45deg);
+        }
+        to {
+          transform: translateY(-18px) rotate(45deg);
+        }
+      }
+
+      .ketupat-layer {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        perspective: 900px;
+      }
+      .ketupat {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        transform-style: preserve-3d;
+        animation:
+          floatK 12s ease-in-out infinite alternate,
+          spinK 18s linear infinite;
+        filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.35));
+      }
+      .ketupat::before,
+      .ketupat::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border-radius: 10px;
+        transform: rotate(45deg) rotateX(58deg) rotateZ(8deg);
+        background: linear-gradient(
+          135deg,
+          rgba(120, 255, 235, 0.18),
+          rgba(125, 80, 255, 0.28) 45%,
+          rgba(255, 70, 190, 0.12)
+        );
+        border: 1px solid rgba(190, 255, 250, 0.28);
+        box-shadow:
+          inset 8px 8px 18px rgba(255, 255, 255, 0.12),
+          inset -12px -12px 22px rgba(60, 20, 130, 0.28),
+          0 0 35px rgba(100, 220, 255, 0.16);
+      }
+      .ketupat::after {
+        inset: 28px;
+        transform: rotate(45deg) rotateX(-58deg) rotateZ(8deg);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.14),
+          rgba(80, 180, 255, 0.06)
+        );
+        box-shadow: inset 5px 5px 12px rgba(255, 255, 255, 0.16);
+      }
+      .k1 {
+        left: 8%;
+        top: 16%;
+        width: 130px;
+        height: 130px;
+      }
+      .k2 {
+        left: 42%;
+        top: 9%;
+        width: 75px;
+        height: 75px;
+        animation-delay: -4s;
+      }
+      .k3 {
+        right: 8%;
+        top: 20%;
+        width: 150px;
+        height: 150px;
+        animation-delay: -7s;
+      }
+      .k4 {
+        left: 23%;
+        bottom: 15%;
+        width: 95px;
+        height: 95px;
+        animation-delay: -2s;
+      }
+      .k5 {
+        right: 28%;
+        bottom: 9%;
+        width: 65px;
+        height: 65px;
+        animation-delay: -9s;
+      }
+      .k6 {
+        right: 3%;
+        bottom: 20%;
+        width: 85px;
+        height: 85px;
+        animation-delay: -5s;
+      }
+      @keyframes floatK {
+        from {
+          margin-top: 18px;
+          transform: translate3d(-12px, 0, 0) rotateZ(0deg);
+        }
+        to {
+          margin-top: -22px;
+          transform: translate3d(18px, 0, 55px) rotateZ(18deg);
+        }
+      }
+      @keyframes spinK {
+        from {
+          rotate: 0 1 0 0deg;
+        }
+        to {
+          rotate: 0 1 0 360deg;
+        }
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        opacity: 0.1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      }
+      .topbar {
+        position: absolute;
+        z-index: 30;
+        top: 28px;
+        left: 5vw;
+        right: 5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.34em;
+        opacity: 0.8;
+      }
+      .brand span {
+        color: #78dcff;
+      }
+      .menu-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        gap: 5px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+      }
+      .menu-btn span {
+        display: block;
+        width: 15px;
+        height: 1px;
+        background: #fff;
+      }
+      .menu {
+        position: absolute;
+        z-index: 50;
+        top: 20px;
+        right: 20px;
+        width: min(300px, calc(100vw - 40px));
+        padding: 34px;
+        border-radius: 24px;
+        background: rgba(8, 23, 40, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(25px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-20px) scale(0.95);
+        transition: 0.35s;
+      }
+      .menu.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      .menu-close {
+        position: absolute;
+        top: 12px;
+        right: 17px;
+        color: #fff;
+        background: none;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      .menu-kicker {
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        opacity: 0.45;
+        margin-bottom: 22px;
+      }
+      .menu-item {
+        display: block;
+        width: 100%;
+        padding: 14px 0;
+        color: #fff;
+        background: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+        cursor: pointer;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      .menu-item:hover {
+        color: #78dcff;
+      }
+      .slides {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        touch-action: pan-x;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 8vw 150px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(100%);
+        filter: blur(8px);
+        transition:
+          transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+          opacity 0.8s ease,
+          filter 0.8s ease;
+        will-change: transform, opacity;
+      }
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        filter: blur(0);
+      }
+      .slide.prev {
+        transform: translateX(-100%);
+      }
+      .content {
+        width: min(1050px, 100%);
+      }
+      .intro-content {
+        padding-top: 6vh;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 25px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(15px);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .active .status {
+        animation: reveal 0.8s 0.2s forwards;
+      }
+      .status i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7c3aed;
+        box-shadow: 0 0 18px #7c3aed;
+      }
+      .leaf-mark {
+        width: 36px;
+        height: 17px;
+        margin: 70px 0 30px 10px;
+        background: #fff;
+        border-radius: 100% 0 100% 0;
+        transform: rotate(-10deg);
+        opacity: 0;
+      }
+      .active .leaf-mark {
+        animation: reveal 0.8s 0.35s forwards;
+      }
+      h1 {
+        max-width: 950px;
+        font-size: clamp(40px, 6.3vw, 94px);
+        line-height: 0.99;
+        letter-spacing: -0.045em;
+        font-weight: 500;
+        text-shadow: 0 15px 40px rgba(5, 20, 35, 0.15);
+        opacity: 0;
+      }
+      .active h1 {
+        animation: titleReveal 1s 0.4s forwards;
+      }
+      h1 em {
+        color: #b8a4ff;
+        font-style: normal;
+      }
+      .lead {
+        margin-top: 28px;
+        font-size: clamp(14px, 1.5vw, 20px);
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 300;
+      }
+      .active .lead {
+        animation: reveal 1s 0.7s both;
+      }
+      .center-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.55em;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 30px;
+      }
+      h2 {
+        font-size: clamp(55px, 10vw, 150px);
+        line-height: 0.82;
+        letter-spacing: -0.07em;
+        font-weight: 600;
+        text-shadow: 0 20px 50px rgba(20, 40, 70, 0.15);
+      }
+      h2 span {
+        opacity: 0.45;
+      }
+
+      .arabic-title {
+        direction: rtl;
+        line-height: 1.15;
+        font-size: clamp(38px, 6.5vw, 90px);
+      }
+
+      .arabic-title span {
+        display: inline-block;
+        margin-top: 28px;
+      }
+      .mini-diamond {
+        width: 44px;
+        height: 44px;
+        margin: 42px 0 8px;
+        transform: rotate(45deg);
+        background: linear-gradient(135deg, #a78bfa, #22d3ee);
+        box-shadow: 10px 10px 25px rgba(20, 50, 80, 0.2);
+        animation: diamond 5s ease-in-out infinite alternate;
+      }
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+      }
+      .contact-links a {
+        color: #fff;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(18px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 10px 30px rgba(0, 0, 0, 0.25);
+        transition: 0.3s;
+      }
+      .contact-links a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+      }
+      .scroll-hint {
+        margin-top: 65px;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 9px;
+        letter-spacing: 0.35em;
+      }
+      .scroll-hint span {
+        margin-left: 10px;
+      }
+      .progress-area {
+        position: absolute;
+        z-index: 20;
+        left: 7vw;
+        right: 7vw;
+        bottom: 28px;
+      }
+      .numbers {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.28);
+        letter-spacing: 0.2em;
+      }
+      .num {
+        cursor: pointer;
+      }
+      .num.active {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .progress-line {
+        position: relative;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .progress-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: #78dcff;
+        box-shadow: 0 0 14px rgba(120, 220, 255, 0.8);
+        transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .progress-dot {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+        transition: left 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .keyboard-hint {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .side-note {
+        position: absolute;
+        z-index: 10;
+        right: -28px;
+        top: 50%;
+        transform: rotate(90deg);
+        font-size: 8px;
+        letter-spacing: 0.45em;
+        color: rgba(255, 255, 255, 0.28);
+      }
+      @keyframes reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes titleReveal {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 700px) {
+        .portfolio {
+          min-height: 540px;
+        }
+        .topbar {
+          top: 18px;
+          left: 22px;
+          right: 22px;
+        }
+        .brand {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          margin-top: 50px;
+          font-size: 9px;
+          white-space: nowrap;
+        }
+        .menu-btn {
+          width: 40px;
+          height: 40px;
+        }
+        .slide {
+          padding: 90px 28px 145px;
+        }
+        .status {
+          padding: 12px 18px;
+          font-size: 8px;
+          letter-spacing: 0.25em;
+        }
+        .leaf-mark {
+          margin-top: 55px;
+          margin-bottom: 28px;
+        }
+        h1 {
+          font-size: clamp(37px, 11.5vw, 60px);
+          line-height: 1.02;
+        }
+        .lead {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: clamp(58px, 18vw, 100px);
+        }
+        .scroll-hint {
+          margin-top: 50px;
+          font-size: 8px;
+        }
+        .progress-area {
+          left: 13vw;
+          right: 13vw;
+          bottom: 20px;
+        }
+        .keyboard-hint {
+          margin-top: 20px;
+          font-size: 7px;
+        }
+        .side-note {
+          display: none;
+        }
+        .diamond-a {
+          right: 12%;
+          top: 47%;
+          width: 52px;
+          height: 52px;
+        }
+        .diamond-b {
+          right: 4%;
+          top: 58%;
+          width: 32px;
+          height: 32px;
+        }
+        .diamond-c {
+          left: 38%;
+          bottom: 35%;
+          width: 42px;
+          height: 42px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="portfolio" id="portfolio">
+      <div class="bg">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="cloud cloud-5"></div>
+        <div class="cloud cloud-6"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glass-panel"></div>
+        <div class="ketupat-layer">
+          <i class="ketupat k1"></i><i class="ketupat k2"></i
+          ><i class="ketupat k3"></i><i class="ketupat k4"></i
+          ><i class="ketupat k5"></i><i class="ketupat k6"></i>
+        </div>
+        <div class="diamond diamond-a"></div>
+        <div class="diamond diamond-b"></div>
+        <div class="diamond diamond-c"></div>
+      </div>
+      <div class="grain"></div>
+
+      <header class="topbar">
+        <div class="brand">MY PORTFOLIO<span></span></div>
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <aside class="menu" id="menu">
+        <button class="menu-close" id="menuClose" aria-label="Tutup menu">
+          ×
+        </button>
+        <p class="menu-kicker">NAVIGATION</p>
+        <button class="menu-item" data-go="0">01 — INTRO</button>
+        <button class="menu-item" data-go="1">02 — VISION</button>
+        <button class="menu-item" data-go="2">03 — CONTACT</button>
+      </aside>
+
+      <div class="slides">
+        <section class="slide active">
+          <div class="content intro-content">
+            <div class="status"><i></i><span>SYAIFULLOH 37104</span></div>
+            <div class="leaf-mark"></div>
+            <h1>
+              Guard<br />your digital footprint<br />with ethics on<br /><em
+                >Social media.</em
+              >
+            </h1>
+            <p class="lead">Something beautiful can be made and modified.</p>
+            <div class="scroll-hint">— <span>SWIPE LEFT TO CONTINUE</span></div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="content center-content">
+            <p class="eyebrow">Alloh said:</p>
+            <h2 class="arabic-title">
+              إنّ الدّين عند الله<br /><span>-الإسلام-</span->
+            </h2>
+            <div class="mini-diamond"></div>
+            <p class="lead">"Jika semua berjalan tidak seperti yang kita mau, </br> berarti kita sedang manjalankan apa yang Alloh mau."</p>
+            <div class="scroll-hint"> <span>-KEEP MOVING FORWARD, EVEN IF YOU FALTER-</span></div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="content center-content">
+            <p class="eyebrow">2026</p>
+            <h2>LET'S<br /><span>THRIVE</span></h2>
+            <p class="lead" style="margin-top: 20px">Manufacturing:</p>
+            <p class="lead" style="margin-top: 5px">
+              "Portfolio, coding, design, and other digital products"
+            </p>
+            <div class="contact-links">
+              <a
+                href="https://wa.me/6281234373314"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp</a
+              >
+              <a
+                href="https://www.instagram.com/oppen_khan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="progress-area">
+        <div class="numbers">
+          <span class="num active" data-num="0">01</span
+          ><span class="num" data-num="1">02</span
+          ><span class="num" data-num="2">03</span>
+        </div>
+        <div class="progress-line">
+          <div class="progress-fill" id="progressFill"></div>
+          <button
+            class="progress-dot"
+            id="progressDot"
+            aria-label="Slide berikutnya"
+          ></button>
+        </div>
+        <p class="keyboard-hint">← → &nbsp; SWIPE / ARROW KEYS</p>
+      </footer>
+      <div class="side-note">SWIPE TO EXPLORE</div>
+    </main>
+
+    <script>
+      const slides = [...document.querySelectorAll(".slide")],
+        nums = [...document.querySelectorAll(".num")],
+        progressFill = document.getElementById("progressFill"),
+        progressDot = document.getElementById("progressDot"),
+        portfolio = document.getElementById("portfolio"),
+        menu = document.getElementById("menu"),
+        menuBtn = document.getElementById("menuBtn"),
+        menuClose = document.getElementById("menuClose");
+      let current = 0,
+        locked = false,
+        touchStartX = 0,
+        touchStartY = 0;
+
+      function goToSlide(index) {
+        index = Math.max(0, Math.min(slides.length - 1, index));
+        const old = current;
+        current = index;
+        slides.forEach((slide, i) => {
+          slide.classList.remove("prev");
+          if (i < current) slide.classList.add("prev");
+          slide.classList.toggle("active", i === current);
+        });
+        nums.forEach((num, i) => num.classList.toggle("active", i === current));
+        const percent =
+          slides.length === 1 ? 100 : (current / (slides.length - 1)) * 100;
+        progressFill.style.width = percent + "%";
+        progressDot.style.left = percent + "%";
+        const moods = [
+          ["#030309", "#111323"],
+          ["#060816", "#17102b"],
+          ["#03070d", "#101827"],
+        ];
+        portfolio.style.background = `linear-gradient(120deg,${moods[current][0]},${moods[current][1]})`;
+        menu.classList.remove("open");
+      }
+      function next() {
+        if (current < slides.length - 1) goToSlide(current + 1);
+      }
+      function prev() {
+        if (current > 0) goToSlide(current - 1);
+      }
+
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          if (locked) return;
+          const move =
+            Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (Math.abs(move) < 20) return;
+          locked = true;
+          move > 0 ? next() : prev();
+          setTimeout(() => (locked = false), 850);
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key)) {
+          e.preventDefault();
+          next();
+        }
+        if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
+          e.preventDefault();
+          prev();
+        }
+        if (e.key === "Home") {
+          e.preventDefault();
+          goToSlide(0);
+        }
+        if (e.key === "End") {
+          e.preventDefault();
+          goToSlide(slides.length - 1);
+        }
+        if (e.key === "Escape") menu.classList.remove("open");
+      });
+
+      window.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        },
+        { passive: true },
+      );
+      window.addEventListener(
+        "touchend",
+        (e) => {
+          if (locked) return;
+          const x = touchStartX - e.changedTouches[0].clientX,
+            y = touchStartY - e.changedTouches[0].clientY;
+          if (Math.abs(x) <= Math.abs(y) || Math.abs(x) < 50) return;
+          locked = true;
+          x > 0 ? next() : prev();
+          setTimeout(() => (locked = false), 850);
+        },
+        { passive: true },
+      );
+
+      nums.forEach((n) =>
+        n.addEventListener("click", () => goToSlide(Number(n.dataset.num))),
+      );
+      progressDot.addEventListener("click", () =>
+        current === slides.length - 1 ? goToSlide(0) : next(),
+      );
+      menuBtn.addEventListener("click", () => menu.classList.add("open"));
+      menuClose.addEventListener("click", () => menu.classList.remove("open"));
+      menu
+        .querySelectorAll("[data-go]")
+        .forEach((b) =>
+          b.addEventListener("click", () => goToSlide(Number(b.dataset.go))),
+        );
+
+      window.addEventListener("pointermove", (e) => {
+        if (innerWidth < 800) return;
+        const x = (e.clientX / innerWidth - 0.5) * 2,
+          y = (e.clientY / innerHeight - 0.5) * 2;
+        document.querySelectorAll(".diamond").forEach((d, i) => {
+          const s = (i + 1) * 4;
+          d.style.marginLeft = x * s + "px";
+          d.style.marginTop = y * s + "px";
+        });
+      });
+
+      goToSlide(0);
+    </script>
+  </body>
+</html>
